@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Bobo's Magic School</title>
-<meta name="claude:search" content="A colourful English-learning game for young children set in photos of a real school and a playground. Players help Bobo the tennis ball find words a sneezy cloud blew away, through seven mini-games: finding classroom objects, catching animals in a corridor, popping coloured balloons on the stairs, counting bubbles in the bathroom, yes/no school rules, a patio runner and a bouncy park finale. Touch-friendly with an English voice, Spanish hints, stars and a local top 10.">
+<title>Pompom's Magic School</title>
+<meta name="claude:search" content="A colourful English-learning game for young children set in photos of a real school and a playground. Players help Pompom the tennis ball find words a sneezy cloud blew away, through seven mini-games: finding classroom objects, catching animals in a corridor, popping coloured balloons on the stairs, counting bubbles in the bathroom, yes/no school rules, a patio runner and a bouncy park finale. Touch-friendly with an English voice, Spanish hints, stars and a local top 10.">
 <style>
 :root{--f:"Nunito","Baloo 2","Arial Rounded MT Bold","Trebuchet MS",system-ui,sans-serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
@@ -155,7 +155,7 @@ const PEYES={classA:[[.835,.44,15],[.13,.33,13]],corr:[[.085,.42,11],[.63,.33,10
 function photoEyes(k,alpha=1){const L=PEYES[k];if(!L)return;ctx.save();ctx.globalAlpha=alpha;L.forEach((e,i)=>{const p=bgPt(e[0],e[1]);eyes(p.x,p.y,e[2],PTR.x,PTR.y,blinkAt(i+e[0]*10))});ctx.restore()}
 
 /* ---------- characters ---------- */
-function drawBobo(x,y,r,o={}){ctx.save();
+function drawPompom(x,y,r,o={}){ctx.save();
  if(o.shadowY!=null){ctx.fillStyle='rgba(0,0,0,.22)';const k=clamp(1-(o.shadowY-y-r)/400,.3,1);ell(x,o.shadowY,r*.9*k,r*.2*k);ctx.fill()}
  ctx.translate(x,y);const sq=o.squash||0;ctx.translate(0,r*sq);ctx.scale(1+sq,1-sq);
  ctx.save();if(o.rot)ctx.rotate(o.rot);
@@ -246,7 +246,7 @@ const IRIS={t:1,dir:0,busy:false,cb:null};
 function goTo(fn){if(IRIS.busy){return}IRIS.busy=true;IRIS.dir=-1;IRIS.cb=fn;sfx.whoosh()}
 function drawIris(dt){if(IRIS.dir===-1){IRIS.t-=dt*2.4;if(IRIS.t<=0){IRIS.t=0;const f=IRIS.cb;IRIS.cb=null;IRIS.dir=1;FX.length=0;TXT.length=0;try{f&&f()}catch(e){console.error(e)}}}else if(IRIS.dir===1){IRIS.t+=dt*2;if(IRIS.t>=1){IRIS.t=1;IRIS.dir=0;IRIS.busy=false}}
  if(IRIS.t<1){ctx.setTransform(DPR,0,0,DPR,0,0);const R=Math.hypot(SW,SH)/2*easeOut(IRIS.t);ctx.fillStyle='#1b1340';ctx.beginPath();ctx.rect(0,0,SW,SH);ctx.arc(SW/2,SH/2,Math.max(0,R),0,Math.PI*2,true);ctx.fill();
-  if(IRIS.t<.35){const r=Math.min(SW,SH)*.07;ctx.save();ctx.translate(SW/2,SH/2);ctx.scale(r/50,r/50);const sv=PTR.x;drawBobo(0,0,50,{lookX:0,lookY:300,mood:'happy'});void sv;ctx.restore()}}}
+  if(IRIS.t<.35){const r=Math.min(SW,SH)*.07;ctx.save();ctx.translate(SW/2,SH/2);ctx.scale(r/50,r/50);const sv=PTR.x;drawPompom(0,0,50,{lookX:0,lookY:300,mood:'happy'});void sv;ctx.restore()}}}
 
 /* ---------- input ---------- */
 let PTR={x:640,y:360,down:false};
@@ -351,7 +351,7 @@ class L1 extends Level{
    if(o.it===this.target&&this.hint&&o.state!=='fly'){ctx.save();ctx.globalAlpha=.5+Math.sin(T*8)*.3;ctx.fillStyle='#fff57a';ctx.beginPath();ctx.arc(o.x,o.y,o.sz*.72,0,7);ctx.fill();ctx.restore()}
    E(o.it[1],o.x+ox,o.y-bob,o.sz*k,{rot:wob+(o.rot||0),outline:true,alpha:o.fa});
    if(o.state!=='fly')eyes(o.x+ox,o.y-bob-o.sz*.12*k,o.sz*.085*k,PTR.x,PTR.y,blinkAt(o.wob),1.2)}
-  drawBobo(110,620,56,{mood:this.mood,squash:Math.abs(Math.sin(T*4))*.06,shadowY:684})}}
+  drawPompom(110,620,56,{mood:this.mood,squash:Math.abs(Math.sin(T*4))*.06,shadowY:684})}}
 
 /* ---------- L2 corridor: animal parade ---------- */
 const ANIMALS=[['tiger','🐅','el tigre'],['black panther','🐆','la pantera negra','rgba(28,22,36,.86)'],['red panda','🦝','el panda rojo','rgba(226,92,28,.55)'],['giraffe','🦒','la jirafa'],['monkey','🐒','el mono'],['shark','🦈','el tiburón'],['elephant','🐘','el elefante'],['zebra','🦓','la cebra'],['penguin','🐧','el pingüino'],['lion','🦁','el león'],['crocodile','🐊','el cocodrilo'],['rabbit','🐇','el conejo']];
@@ -383,7 +383,7 @@ class L2 extends Level{
    if(Math.random()<.08&&p.e>.15)FX.push({x:p.x+rand(-20,20),y:p.y,vx:rand(-40,40),vy:-30,g:0,life:.5,t:0,c:'rgba(255,255,255,.6)',sz:p.s*.12,rot:0,vr:0,shape:'circ'})}
   this.album.forEach((a,i)=>{const q=this.albumPos(i);ctx.save();ctx.translate(q.x,q.y);ctx.rotate((i%2?.06:-.06));ctx.fillStyle='rgba(0,0,0,.25)';ctx.fillRect(-30,-32,64,72);ctx.fillStyle='#fff';ctx.fillRect(-33,-36,66,72);ctx.fillStyle='#bfe3ff';ctx.fillRect(-27,-30,54,46);E(a[1],0,-7,44,{tint:a[3]});ctx.restore()});
   for(const r of this.runners.filter(r=>r.caught)){const k=clamp(r.ct/1,0,1);const q=this.albumPos(this.album.indexOf(r.a));E(r.a[1],lerp(r.px,q.x,easeOut(k)),lerp(r.py,q.y,easeOut(k))-Math.sin(k*Math.PI)*120,lerp(r.ps,44,easeOut(k)),{outline:true,tint:r.a[3],rot:k*6.28})}
-  drawBobo(95,560,48,{squash:Math.abs(Math.sin(T*5))*.07,shadowY:612});
+  drawPompom(95,560,48,{squash:Math.abs(Math.sin(T*5))*.07,shadowY:612});
   if(this.flash>0)fillVis(`rgba(255,255,255,${this.flash*.85})`)}}
 
 /* ---------- L3 stairs: balloons ---------- */
@@ -413,7 +413,7 @@ class L3 extends Level{
  render(){drawBG(IM.stairs);const w=bgPt(.46,.32);ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=.12+Math.sin(T)*.04;ctx.fillStyle='#fffbe0';for(let i=0;i<4;i++){ctx.beginPath();ctx.moveTo(w.x-120+i*60,w.y-90);ctx.lineTo(w.x-60+i*60,w.y-90);ctx.lineTo(w.x+220+i*120,w.y+520);ctx.lineTo(w.x+60+i*120,w.y+520);ctx.fill()}ctx.restore();
   photoEyes('stairs');for(const b of this.bal)this.drawBalloon(b);
   if(this.target&&this.phase==='play'){for(let i=0;i<3;i++){const x=640-60+i*60,y=140;ctx.globalAlpha=i<this.got?1:.35;this.drawBalloon({x,y,r:20,c:this.target,ph:i,face:false});ctx.globalAlpha=1}}
-  drawBobo(100,640,50,{squash:Math.abs(Math.sin(T*4.5))*.07,shadowY:694,lookX:PTR.x,lookY:PTR.y})}}
+  drawPompom(100,640,50,{squash:Math.abs(Math.sin(T*4.5))*.07,shadowY:694,lookX:PTR.x,lookY:PTR.y})}}
 
 /* ---------- L4 bathroom: scrub + number bubbles ---------- */
 class L4 extends Level{
@@ -448,10 +448,10 @@ class L4 extends Level{
    E('🧼',930,560,110,{rot:Math.sin(T*2)*.2,outline:true});E('👆',640+Math.sin(T*5)*120,560,80,{alpha:this.foam<.15?.9:0});
    ctx.fillStyle='rgba(255,255,255,.9)';rr(390,650,500,30,15);ctx.fill();const g=ctx.createLinearGradient(390,0,890,0);g.addColorStop(0,'#8ff0ff');g.addColorStop(1,'#ff9ee6');ctx.fillStyle=g;rr(394,654,Math.max(22,492*this.foam),22,11);ctx.fill()}
   else for(const b of this.bubs)this.drawBub(b);
-  drawBobo(1180,640,48,{squash:Math.abs(Math.sin(T*4))*.07,shadowY:692})}}
+  drawPompom(1180,640,48,{squash:Math.abs(Math.sin(T*4))*.07,shadowY:692})}}
 
 /* ---------- L5 rules poster: yes / no ---------- */
-const RULES=[[1,'You have to walk in the corridor.','🚶','Tienes que caminar por el pasillo.'],[1,'You have to wash your hands.','🧼','Tienes que lavarte las manos.'],[1,'You have to listen to the teacher.','👂','Tienes que escuchar a la profe.'],[1,'You have to say please and thank you.','🙏','Tienes que decir por favor y gracias.'],[1,'You have to share your crayons.','🖍️','Tienes que compartir tus ceras.'],[1,'You have to put the chairs on the tables.','🪑','Tienes que subir las sillas a las mesas.'],[1,'Bobo has to bounce!','🎾','¡Bobo tiene que botar!'],[1,'You have to be kind.','💛','Tienes que ser amable.'],[1,'She has to raise her hand.','✋','Ella tiene que levantar la mano.'],[1,'You have to tidy up.','🧹','Tienes que recoger.'],
+const RULES=[[1,'You have to walk in the corridor.','🚶','Tienes que caminar por el pasillo.'],[1,'You have to wash your hands.','🧼','Tienes que lavarte las manos.'],[1,'You have to listen to the teacher.','👂','Tienes que escuchar a la profe.'],[1,'You have to say please and thank you.','🙏','Tienes que decir por favor y gracias.'],[1,'You have to share your crayons.','🖍️','Tienes que compartir tus ceras.'],[1,'You have to put the chairs on the tables.','🪑','Tienes que subir las sillas a las mesas.'],[1,'Pompom has to bounce!','🎾','¡Pompom tiene que botar!'],[1,'You have to be kind.','💛','Tienes que ser amable.'],[1,'She has to raise her hand.','✋','Ella tiene que levantar la mano.'],[1,'You have to tidy up.','🧹','Tienes que recoger.'],
  [0,'You have to shout in class.','📢','Tienes que gritar en clase.'],[0,'You have to run on the stairs.','🏃','Tienes que correr por las escaleras.'],[0,'You have to eat the crayons.','🤪','Tienes que comerte las ceras.'],[0,'The teacher has to sleep on the table.','😴','La profe tiene que dormir en la mesa.'],[0,'You have to throw rubbish on the floor.','🗑️','Tienes que tirar basura al suelo.'],[0,'He has to draw on the walls.','🎨','Él tiene que pintar en las paredes.'],[0,'You have to jump on the tables.','🦘','Tienes que saltar encima de las mesas.']];
 class L5 extends Level{
  start(){this.total=8;this.list=shuffle(shuffle(RULES.filter(r=>r[0])).slice(0,4).concat(shuffle(RULES.filter(r=>!r[0])).slice(0,4)));this.next()}
@@ -479,7 +479,7 @@ class L5 extends Level{
    if(SET.es){ctx.fillStyle='#8a7fb3';ctx.font=`italic 700 17px ${FONT}`;ctx.fillText(c.r[3],-60,120,340)}
    if(this.stamp){const k2=clamp(this.stamp.t/.25,0,1);this.stamp.t+=1/60;ctx.save();ctx.rotate(-.25);ctx.scale(2-k2,2-k2);ctx.globalAlpha=k2;ctx.strokeStyle=this.stamp.a?'#18b046':'#f0284f';ctx.lineWidth=10;rr(-150,-60,300,120,20);ctx.stroke();outlineText(this.stamp.a?'YES ✓':'NO ✗',0,4,70,this.stamp.a?'#18b046':'#f0284f','center','#fff');ctx.restore()}
    ctx.restore()}
-  if(c&&c.r[0])drawBobo(200,250,58,{squash:Math.abs(Math.sin(T*4))*.07,mood:this.stamp?'happy':null});else if(c)drawAchoo(1080,250+Math.sin(T*2)*10,.8,{lookX:c.x,lookY:c.y});
+  if(c&&c.r[0])drawPompom(200,250,58,{squash:Math.abs(Math.sin(T*4))*.07,mood:this.stamp?'happy':null});else if(c)drawAchoo(1080,250+Math.sin(T*2)*10,.8,{lookX:c.x,lookY:c.y});
   if(c&&c.state==='idle'&&this.round===0&&c.t>2.5){const k=(T%2)/2;E('👆',lerp(640,1000,easeOut(k)),470,80,{alpha:1-k})}}}
 
 /* ---------- L6 patio runner ---------- */
@@ -516,7 +516,7 @@ class L6 extends Level{
   for(const o of this.objs){if(o.k==='obs'){if(o.t==='puddle'){ctx.fillStyle='rgba(90,170,255,.7)';ell(o.x,o.y,70,16);ctx.fill();ctx.fillStyle='rgba(255,255,255,.6)';ell(o.x-20,o.y-4,22,4);ctx.fill()}else{const em={bag:'🎒',ball:'⚽',cone:'🚧'}[o.t];E(em,o.x,o.y-30,o.t==='cone'?80:74,{outline:true,rot:o.t==='ball'?-this.dist/40:0})}}
    else if(o.k==='star'){ctx.fillStyle='#ffd23f';ctx.strokeStyle='#b07a00';star(o.x,o.y+Math.sin(T*3+o.ph)*12,26,12)}
    else{const y=o.y+Math.sin(T*3+o.ph)*12;ctx.fillStyle='rgba(255,255,255,.95)';ctx.beginPath();ctx.arc(o.x,y,42,0,7);ctx.fill();ctx.strokeStyle='#ff3d8b';ctx.lineWidth=6;ctx.stroke();outlineText(o.ch,o.x,y+3,52,'#ff3d8b','center','#fff')}}
-  const b=this.b;drawBobo(b.x,b.y-46,46,{rot:this.dist/46,squash:b.sq,mood:b.dizzy>0?'dizzy':(b.y<this.GY-5?'wow':null),shadowY:this.GY+40,lookX:b.x+200,lookY:b.y-40});
+  const b=this.b;drawPompom(b.x,b.y-46,46,{rot:this.dist/46,squash:b.sq,mood:b.dizzy>0?'dizzy':(b.y<this.GY-5?'wow':null),shadowY:this.GY+40,lookX:b.x+200,lookY:b.y-40});
   if(b.dizzy>0)for(let i=0;i<3;i++){const a=T*6+i*2.1;ctx.fillStyle='#ffd23f';star(b.x+Math.cos(a)*50,b.y-110+Math.sin(a)*12,12,5)}
   const w=this.words[Math.min(this.wi,this.words.length-1)];if(w&&this.phase==='play'){const n=w[0].length;for(let i=0;i<n;i++){const x=this.slotX(i,n),y=150,got=i<this.li||this.wi>=this.words.length;ctx.fillStyle=got?CONF[i%6]:'rgba(255,255,255,.7)';rr(x-27,y-30,54,60,14);ctx.fill();ctx.strokeStyle='#2b1d5c';ctx.lineWidth=4;ctx.stroke();outlineText(got?w[0][i]:(i===this.li&&this.hint?w[0][i]:''),x,y+2,40,'#fff')}}
   for(const f of this.flyers){const n=w[0].length;const tx=this.slotX(f.i,n);const k=easeOut(f.t);outlineText(f.ch,lerp(f.x,tx,k),lerp(f.y,150,k),lerp(56,40,k),'#ff3d8b')}}}
@@ -560,7 +560,7 @@ class L7 extends Level{
   for(const g of this.giving)g.t+=dt;this.giving=this.giving.filter(g=>g.t<1)}
  deliver(){const a=this.ach,b=this.b;b.carry=false;this.round++;a.cold=Math.max(0,1-this.round/5);a.happy=1.5;a.sneezeT=Math.max(a.sneezeT,4);a.inh=0;sfx.honk();popText(a.x,a.y-90,'HONK!','#fff',50);this.good(a.x,a.y+40,150);
   if(this.round>=5){this.prompt=null;say("Thank you, thank you! I feel great! Let's be friends!");this.rainbow=0;this.after(.1,()=>{for(let i=0;i<6;i++)this.after(i*.3,()=>burst(rand(200,1080),rand(120,400),50,CONF))});this.after(2.8,()=>this.win())}
-  else{const L=['Thank you!','Bless me!','Much better!','Thank you, Bobo!'];say(L[this.round-1]+' … Another tissue, please!');this.prompt.en='Catch a tissue for Achoo!';this.prompt.es='¡Coge un pañuelo para Achoo!';this.sayTxt='Catch a tissue for Achoo!'}}
+  else{const L=['Thank you!','Bless me!','Much better!','Thank you, Pompom!'];say(L[this.round-1]+' … Another tissue, please!');this.prompt.en='Catch a tissue for Achoo!';this.prompt.es='¡Coge un pañuelo para Achoo!';this.sayTxt='Catch a tissue for Achoo!'}}
  trigger(){this.ach.sneezeT=1.3}
  autoAnswer(){const b=this.b;b.carry=true;b.x=this.ach.x;b.y=this.ach.y+40;this.deliver()}
  render(){drawPark(ctx,T,this.domeSq);const a=this.ach,b=this.b;
@@ -568,7 +568,7 @@ class L7 extends Level{
   for(const s of this.stars){ctx.fillStyle='#ffd23f';ctx.save();ctx.translate(s.x,s.y+Math.sin(T*3+s.ph)*10);ctx.rotate(T);star(0,0,22,10);ctx.restore()}
   for(const t of this.tis){const y=t.y+Math.sin(T*2+t.ph)*14;ctx.fillStyle='rgba(255,255,255,.5)';ctx.beginPath();ctx.arc(t.x,y,50*t.a,0,7);ctx.fill();E('🧻',t.x,y,76*easeOutBack(t.a),{outline:true,rot:Math.sin(T*2+t.ph)*.2})}
   drawAchoo(a.x,a.y,.85,{inhale:a.inh,sneeze:a.sz>0,cold:a.cold,rainbow:this.round>=5,lookX:b.x,lookY:b.y});if(a.happy>0)E('💖',a.x+70,a.y-70,40,{alpha:Math.min(1,a.happy)});
-  drawBobo(b.x,b.y,40,{rot:b.vx*.002,shadowY:Math.min(this.dome(b.x),660)+4,squash:clamp(-b.vy/6000,-.12,.12),mood:b.carry?'happy':null,lookX:a.x,lookY:a.y});if(b.carry)E('🧻',b.x,b.y-58,50,{outline:true,rot:Math.sin(T*6)*.2});
+  drawPompom(b.x,b.y,40,{rot:b.vx*.002,shadowY:Math.min(this.dome(b.x),660)+4,squash:clamp(-b.vy/6000,-.12,.12),mood:b.carry?'happy':null,lookX:a.x,lookY:a.y});if(b.carry)E('🧻',b.x,b.y-58,50,{outline:true,rot:Math.sin(T*6)*.2});
   const v=VIS();for(let i=0;i<5;i++){E('🧻',Math.max(16,v.x+20)+30+i*46,Math.min(690,v.y+v.h-30),38,{alpha:i<this.round?1:.3})}
   if(this.round===0&&this.phase==='play'&&this.pt<6){const k=(T%2)/2;E('👆',lerp(500,800,Math.sin(T*2)*.5+.5),560,70,{alpha:.8});void k}}}
 
@@ -586,10 +586,10 @@ function setScene(s){scene=s;s.enter&&s.enter()}
 const Title={enter(){showHUD(false);$('#skip').style.display='none';MUS.mode='calm';menuButtons([['▶ PLAY','g big',()=>askName()],['🏆 Top 10','y',()=>showTop()],['⚙️','w',()=>showSettings()]])},
  down(x,y){sfx.boing();burst(x,y,14,CONF)},
  draw(){drawBG(IM.classB,{zoom:1.06+Math.sin(T*.15)*.04});const v=VIS();const g=ctx.createLinearGradient(0,v.y,0,v.y+v.h);g.addColorStop(0,'rgba(40,20,110,.55)');g.addColorStop(.6,'rgba(40,20,110,.1)');g.addColorStop(1,'rgba(40,20,110,.55)');ctx.fillStyle=g;ctx.fillRect(v.x,v.y,v.w,v.h);photoEyes('classB');
-  ctx.save();ctx.translate(640,170);ctx.rotate(Math.sin(T*1.2)*.02);outlineText("BOBO'S",0,-62,64,'#c9ff5a');const word='MAGIC SCHOOL';ctx.font=`900 104px ${FONT}`;let x=-ctx.measureText(word).width/2;
+  ctx.save();ctx.translate(640,170);ctx.rotate(Math.sin(T*1.2)*.02);outlineText("POMPOM'S",0,-62,64,'#c9ff5a');const word='MAGIC SCHOOL';ctx.font=`900 104px ${FONT}`;let x=-ctx.measureText(word).width/2;
   for(let i=0;i<word.length;i++){const ch=word[i];const w=ctx.measureText(ch).width;ctx.save();ctx.translate(x+w/2,30+Math.sin(T*4+i*.6)*10);ctx.rotate(Math.sin(T*3+i)*.06);outlineText(ch,0,0,104,CONF[i%6]);ctx.restore();ctx.font=`900 104px ${FONT}`;x+=w}
   ctx.fillStyle='#fff';ctx.font=`italic 800 24px ${FONT}`;ctx.textAlign='center';ctx.fillText('An English adventure in your real school · Una aventura en tu cole',0,110);ctx.restore();
-  const by=470-Math.abs(Math.sin(T*3))*120;drawBobo(470,by,62,{squash:by>460?.18:0,shadowY:540});drawAchoo(840,380+Math.sin(T*1.5)*14,1,{sleepy:true});
+  const by=470-Math.abs(Math.sin(T*3))*120;drawPompom(470,by,62,{squash:by>460?.18:0,shadowY:540});drawAchoo(840,380+Math.sin(T*1.5)*14,1,{sleepy:true});
   for(let i=0;i<3;i++){const k=((T*.6+i/3)%1);ctx.globalAlpha=1-k;outlineText('z',920+k*60+i*8,345-k*60,22+k*18,'#fff');ctx.globalAlpha=1}}};
 
 /* ---------- name ---------- */
@@ -602,7 +602,7 @@ class Intro{constructor(next){this.i=-1;this.t=0;this.next=next||(()=>setScene(M
  enter(){showHUD(false);menuButtons(null);$('#skip').style.display='block';MUS.mode='calm';this.go(0)}
  shots(){return[
   {bg:'corr2',tint:'rgba(15,10,70,.6)',d:5,en:"It's night at school. Everyone is sleeping… Shhh!",es:'Es de noche en el cole. Todos duermen… ¡Shhh!'},
-  {bg:'classA',tint:'rgba(15,10,70,.4)',d:6,en:"But look! A tennis ball wakes up. Hello! I'm Bobo!",es:'¡Pero mira! Una pelota de tenis se despierta. ¡Hola! Soy Bobo.'},
+  {bg:'classA',tint:'rgba(15,10,70,.4)',d:6,en:"But look! A tennis ball wakes up. Hello! I'm Pompom!",es:'¡Pero mira! Una pelota de tenis se despierta. ¡Hola! Soy Pompom.'},
   {bg:'classA',tint:'rgba(15,10,70,.25)',d:5,en:'Uh-oh… Here comes Achoo, the sneezy cloud!',es:'Oh, oh… ¡Aquí llega Achoo, la nube estornudona!'},
   {bg:'classA',tint:'rgba(0,0,0,0)',d:3.5,en:'AAA… CHOOO!',es:'¡AAA… CHÍS!'},
   {bg:'corr',tint:'rgba(0,0,0,0)',d:7,en:"Oh no! All the English words flew away! Let's find them all over the school!",es:'¡Oh no! Todas las palabras en inglés han salido volando. ¡Vamos a buscarlas por todo el cole!'}]}
@@ -613,10 +613,10 @@ class Intro{constructor(next){this.i=-1;this.t=0;this.next=next||(()=>setScene(M
  update(dt){if(this.i>=99)return;this.t+=dt;const s=this.shots()[this.i];if(s&&this.t>s.d)this.go(this.i+1);if(this.i===0&&Math.random()<dt*3)FX.push({x:rand(300,1000),y:rand(350,550),vx:rand(-10,10),vy:-40,g:0,life:2.5,t:0,c:'#fff',sz:rand(6,12),rot:rand(-.3,.3),vr:0,shape:'z'})}
  draw(){const S=this.shots();const s=S[Math.min(this.i,S.length-1)];if(!s)return;const t=this.t;drawBG(IM[s.bg],{zoom:1.04+t*.012,tint:s.tint});
   if(this.i===0){const p=bgPt(.6,.1);const g=ctx.createRadialGradient(p.x,p.y,10,p.x,p.y,300);g.addColorStop(0,'rgba(180,200,255,.5)');g.addColorStop(1,'rgba(180,200,255,0)');ctx.fillStyle=g;ctx.fillRect(p.x-300,p.y-300,600,600)}
-  if(this.i===1){photoEyes('classA',clamp((t-2.5)/1,0,1));const fall=clamp(t/1.1,0,1);let y=lerp(-80,470,fall*fall);if(t>1.1){const k=t-1.1;y=470-Math.abs(Math.sin(k*5))*Math.max(0,140-k*70)}drawBobo(640,y,70,{mood:t<2?'happy':(t<2.4?'wow':null),shadowY:540,squash:y>465?.15:0,lookX:640,lookY:760});if(t>2.4)outlineText("Hi! I'm Bobo!",640,330-Math.min(1,(t-2.4)*3)*20,48,'#c9ff5a')}
-  if(this.i===2){drawBobo(380,470,64,{mood:'wow',shadowY:540,lookX:900,lookY:220});const x=lerp(1500,900,easeOut(clamp(t/1.6,0,1)));drawAchoo(x,230+Math.sin(T*2)*10,1.15,{inhale:clamp((t-2)/2.5,0,1)})}
-  if(this.i===3){drawBobo(380,470,64,{mood:'dizzy',rot:t*8,shadowY:540});drawAchoo(900,230,1.15,{sneeze:t<1.6})}
-  if(this.i===4){photoEyes('corr');const vp=bgPt(.47,.47);for(const L of this.letters){const k=clamp((t-L.d)/4,0,1);const x=lerp(L.x,vp.x,easeOut(k)),y=lerp(L.y,vp.y,easeOut(k));ctx.save();ctx.globalAlpha=1-k*.8;outlineText(L.w,x,y,lerp(44,8,k),L.c);ctx.restore()}drawBobo(640,560-Math.abs(Math.sin(T*4))*30,80,{mood:t<3?'wow':'happy',shadowY:650,squash:.04})}
+  if(this.i===1){photoEyes('classA',clamp((t-2.5)/1,0,1));const fall=clamp(t/1.1,0,1);let y=lerp(-80,470,fall*fall);if(t>1.1){const k=t-1.1;y=470-Math.abs(Math.sin(k*5))*Math.max(0,140-k*70)}drawPompom(640,y,70,{mood:t<2?'happy':(t<2.4?'wow':null),shadowY:540,squash:y>465?.15:0,lookX:640,lookY:760});if(t>2.4)outlineText("Hi! I'm Pompom!",640,330-Math.min(1,(t-2.4)*3)*20,48,'#c9ff5a')}
+  if(this.i===2){drawPompom(380,470,64,{mood:'wow',shadowY:540,lookX:900,lookY:220});const x=lerp(1500,900,easeOut(clamp(t/1.6,0,1)));drawAchoo(x,230+Math.sin(T*2)*10,1.15,{inhale:clamp((t-2)/2.5,0,1)})}
+  if(this.i===3){drawPompom(380,470,64,{mood:'dizzy',rot:t*8,shadowY:540});drawAchoo(900,230,1.15,{sneeze:t<1.6})}
+  if(this.i===4){photoEyes('corr');const vp=bgPt(.47,.47);for(const L of this.letters){const k=clamp((t-L.d)/4,0,1);const x=lerp(L.x,vp.x,easeOut(k)),y=lerp(L.y,vp.y,easeOut(k));ctx.save();ctx.globalAlpha=1-k*.8;outlineText(L.w,x,y,lerp(44,8,k),L.c);ctx.restore()}drawPompom(640,560-Math.abs(Math.sin(T*4))*30,80,{mood:t<3?'wow':'happy',shadowY:650,squash:.04})}
   const v=VIS();const by=Math.min(720,v.y+v.h)-20;ctx.fillStyle='rgba(20,12,50,.72)';rr(140,by-112,1000,104,26);ctx.fill();ctx.fillStyle='#fff';ctx.font=`900 32px ${FONT}`;ctx.textAlign='center';ctx.textBaseline='middle';const L=wrap(s.en,940,32);L.forEach((x,i)=>ctx.fillText(x,640,by-(SET.es?84:68)+i*36+(L.length===1?12:0)));
   if(SET.es){ctx.fillStyle='#cfc4ff';ctx.font=`italic 700 19px ${FONT}`;ctx.fillText(s.es,640,by-24,960)}
   ctx.globalAlpha=.6;ctx.fillStyle='#fff';ctx.font=`800 16px ${FONT}`;ctx.fillText('tap ▶',1100,by-24);ctx.globalAlpha=1}}
@@ -636,7 +636,7 @@ const MapS={sel:-1,shake:{},
  down(x,y){const n=this.hit(x,y);if(!n)return;if(!this.unlocked(n)){this.shake[n]=.5;sfx.bad();popText(MAPPOS[n-1][0],MAPPOS[n-1][1],'🔒','#fff',60);say('Locked! Play the other places first.');return}sfx.good();startLevel(n)},
  update(dt){for(const k in this.shake)this.shake[k]=Math.max(0,this.shake[k]-dt)},
  draw(){const v=VIS();ctx.drawImage(CORK,v.x,v.y,v.w,v.h);
-  outlineText("Bobo's School Map",640,92,46,'#fff');if(SET.es){ctx.fillStyle='#fff3d6';ctx.font=`italic 800 20px ${FONT}`;ctx.textAlign='center';ctx.fillText('El mapa del cole de Bobo · Toca una foto para jugar',640,128)}
+  outlineText("Pompom's School Map",640,92,46,'#fff');if(SET.es){ctx.fillStyle='#fff3d6';ctx.font=`italic 800 20px ${FONT}`;ctx.textAlign='center';ctx.fillText('El mapa del cole de Pompom · Toca una foto para jugar',640,128)}
   ctx.strokeStyle='#d8262f';ctx.lineWidth=4;ctx.beginPath();MAPPOS.forEach(([x,y],i)=>{const py=y-96;if(!i)ctx.moveTo(x,py);else{const[x0,y0]=MAPPOS[i-1];ctx.quadraticCurveTo((x0+x)/2,(y0+py-96)/2+60,x,py)}});ctx.stroke();
   const p=prof();const cur=Math.min(7,p.unlocked);
   MAPPOS.forEach(([x,y,r],i)=>{const n=i+1,un=this.unlocked(n);const hov=this.hit(PTR.x,PTR.y)===n;const sh=this.shake[n]?Math.sin(T*50)*8:0;ctx.save();ctx.translate(x+sh,y);ctx.rotate(r+(hov?Math.sin(T*6)*.03:0));const s=hov&&un?1.07:1;ctx.scale(s,s);
@@ -645,7 +645,7 @@ const MapS={sel:-1,shake:{},
    for(let k=0;k<3;k++){ctx.fillStyle=k<(p.stars[n]||0)?'#ffc400':'#e6e0f5';star(-30+k*30,102,13,6)}
    ctx.fillStyle='#d8262f';ctx.beginPath();ctx.arc(0,-96,11,0,7);ctx.fill();ctx.fillStyle='rgba(255,255,255,.7)';ctx.beginPath();ctx.arc(-3,-99,4,0,7);ctx.fill();
    if(!un){ctx.fillStyle='rgba(43,29,92,.35)';ctx.fillRect(-96,-90,192,144);E('🔒',0,-18,64)}else E(LEVELS[i].icon,74,-62,46,{rot:.2});ctx.restore()});
-  const[cx,cy]=MAPPOS[cur-1];const by=cy-150-Math.abs(Math.sin(T*4))*40;drawBobo(cx+70,by,34,{shadowY:cy-118,squash:by>cy-152?.15:0});
+  const[cx,cy]=MAPPOS[cur-1];const by=cy-150-Math.abs(Math.sin(T*4))*40;drawPompom(cx+70,by,34,{shadowY:cy-118,squash:by>cy-152?.15:0});
   ctx.fillStyle='rgba(255,255,255,.92)';const txt=`👤 ${ME||'Tania'}   ⭐ ${starsOf(p)}/21   🏅 ${totalOf(p)}`;ctx.font=`900 22px ${FONT}`;const w=ctx.measureText(txt).width+36;const xx=Math.max(10,v.x+10),yy=Math.max(8,v.y+10);rr(xx,yy,w,44,22);ctx.fill();ctx.fillStyle='#2b1d5c';ctx.textAlign='left';ctx.fillText(txt,xx+18,yy+23)}};
 
 /* ---------- start / end level ---------- */
@@ -668,7 +668,7 @@ const Ending={enter(){showHUD(false);menuButtons(null);$('#skip').style.display=
  draw(){drawBG(IM.corr2,{zoom:1.03});fillVis('rgba(255,220,250,.12)');photoEyes('corr2');const t=this.t;
   ctx.save();ctx.globalAlpha=.7;ctx.lineWidth=22;['#e53935','#fb8c00','#fdd835','#43a047','#1e88e5','#8e24aa'].forEach((c,i)=>{ctx.strokeStyle=c;ctx.beginPath();ctx.arc(640,620,560-i*22,Math.PI,0);ctx.stroke()});ctx.restore();
   ANIMALS.forEach((a,i)=>{const x=((t*160+i*150)%2000)-300;E(a[1],x,650-Math.abs(Math.sin(t*8+i))*26,90,{outline:true,tint:a[3],flip:true})});
-  drawBobo(520,460-Math.abs(Math.sin(t*4))*110,70,{mood:'happy',shadowY:560});drawAchoo(800,280+Math.sin(t*2)*16,1.1,{cold:0,rainbow:true,lookX:520,lookY:400});
+  drawPompom(520,460-Math.abs(Math.sin(t*4))*110,70,{mood:'happy',shadowY:560});drawAchoo(800,280+Math.sin(t*2)*16,1.1,{cold:0,rainbow:true,lookX:520,lookY:400});
   ctx.save();ctx.translate(640,110);const k=easeOutBack(clamp(t/.6,0,1));ctx.scale(k,k);outlineText(`YOU DID IT, ${(ME||'Tania').toUpperCase()}!`,0,0,72,'#ffe14d');ctx.fillStyle='#fff';ctx.font=`900 28px ${FONT}`;ctx.textAlign='center';ctx.lineWidth=6;ctx.strokeStyle='#2b1d5c';ctx.strokeText('The words are back at school!',0,60);ctx.fillText('The words are back at school!',0,60);ctx.restore()}};
 
 /* ---------- top 10 & settings ---------- */
