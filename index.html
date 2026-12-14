@@ -684,7 +684,7 @@ $('#rotx').onclick=()=>{rotDismiss=true;checkPortrait()};
 function adminKey(){if(ADMIN){const b=$('#adminbar');b.style.display=b.style.display==='flex'?'none':'flex';$('#adminTab').style.display=b.style.display==='flex'?'none':'block'}else openPass()}
 function openPass(){$('#passIn').value='';$('#passMsg').textContent='';openOv('#ovPass');setTimeout(()=>{try{$('#passIn').focus()}catch(e){}},150)}
 $('#lock').onclick=()=>{ac();sfx.tap();if(ADMIN)adminKey();else openPass()};
-$('#passGo').onclick=()=>{if($('#passIn').value.trim().toLowerCase()==='tania'){ADMIN=true;try{sessionStorage.setItem('bobo_admin','1')}catch(e){}closeOv();buildAdmin();$('#adminbar').style.display='flex';$('#lock').textContent='🔓';sfx.good()}else{$('#passMsg').textContent='Wrong password · Contraseña incorrecta';sfx.bad()}};
+$('#passGo').onclick=()=>{if($('#passIn').value.trim().toLowerCase()==='edumenta'){ADMIN=true;try{sessionStorage.setItem('bobo_admin','1')}catch(e){}closeOv();buildAdmin();$('#adminbar').style.display='flex';$('#lock').textContent='🔓';sfx.good()}else{$('#passMsg').textContent='Wrong password · Contraseña incorrecta';sfx.bad()}};
 $('#passIn').addEventListener('keydown',e=>{if(e.key==='Enter')$('#passGo').click()});
 function curLevel(){return scene instanceof Level?scene:null}
 function buildAdmin(){const bar=$('#adminbar');bar.innerHTML='';const add=(t,f,cls)=>{const b=document.createElement('button');b.textContent=t;if(cls)b.className=cls;b.onclick=()=>{ac();f(b)};bar.appendChild(b);return b};const sep=()=>{const s=document.createElement('span');s.className='sep';bar.appendChild(s)};
